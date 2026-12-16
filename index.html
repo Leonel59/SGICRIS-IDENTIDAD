@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SGI-CRIS · Maqueta Oficial de Identidad Visual</title>
+  <link rel="icon" type="image/png" href="./assets/favicon/sgi-cris-favicon-64.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Manrope:wght@600;700;800&family=Merriweather:wght@700;900&family=Montserrat:wght@600;700;800&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:wght@600;700;800&family=Raleway:wght@700;800&family=Sora:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Urbanist:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./tokens-identidad.css" />
+  <style>
+    :root {
+      --bg-page: #f5f7fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #eef2f7;
+      --text-main: #0b1e3d;
+      --text-muted: #475569;
+      --accent-cris: #008b8b;
+      --border: #dce3ec;
+      --shadow: 0 10px 30px rgba(11, 30, 61, 0.06);
+      --font-display: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --lockup-primary-light: #0b1e3d;
+      --lockup-accent-light: #008b8b;
+      --lockup-primary-dark: #f1f5f9;
+      --lockup-accent-dark: #5eead4;
+    }
+
+    html[data-theme='dark'] {
+      --bg-page: #141920;
+      --bg-card: #1c232d;
+      --bg-subtle: #11161d;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-cris: #5eead4;
+      --border: rgba(148, 163, 184, 0.16);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg-card) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar__inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .topbar__brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topbar__brand img {
+      width: 40px;
+      height: 35px;
+      object-fit: contain;
+    }
+    html[data-theme='dark'] .logo-adaptive {
+      filter: var(--sgi-logo-dark-filter);
+    }
+    .topbar__brand strong {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .topbar__brand small {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ctrl-select, .ctrl-btn {
+      font-family: var(--font-body);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+    .ctrl-btn:hover, .ctrl-select:hover {
+      border-color: var(--accent-cris);
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 52px;
+    }
+    .section-head {
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-cris);
+    }
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 760px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .card__label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+    }
+
+    /* Lockup Stages */
+    .stage {
+      border-radius: 12px;
+      padding: 32px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 185px;
+      border: 1px dashed var(--border);
+    }
+    .stage--light {
+      background: #f5f7fb;
+      color: var(--lockup-primary-light);
+    }
+    .stage--light .cris-accent { color: var(--lockup-accent-light); }
+    .stage--light .sub-text { color: #475569; }
+    .stage--dark {
+      background: #141920;
+      color: var(--lockup-primary-dark);
+      border-color: rgba(148, 163, 184, 0.2);
+    }
+    .stage--dark .cris-accent { color: var(--lockup-accent-dark); }
+    .stage--dark .sub-text { color: #94a3b8; }
+    .stage--dark img.logo-glow {
+      filter: var(--sgi-logo-dark-filter);
+    }
+
+    .lockup-horizontal {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .lockup-horizontal img {
+      width: 76px;
+      height: 66px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .lockup-vertical {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+    .lockup-vertical img {
+      width: 118px;
+      height: 102px;
+      object-fit: contain;
+    }
+    .wordmark {
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+      margin: 0;
+    }
+    .wordmark--lg { font-size: 2.15rem; }
+    .wordmark--md { font-size: 1.85rem; }
+    .sub-text {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin: 4px 0 0;
+    }
+    .sub-en {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin: 2px 0 0;
+    }
+
+    /* Variant Cards */
+    .variant-box {
+      border-radius: 12px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .variant-box--light { background: #f8fafc; border: 1px solid #e2e8f0; }
+    .variant-box--dark { background: #141920; }
+    .variant-box--navy { background: #0b1e3d; }
+    .variant-box img { max-width: 112px; max-height: 98px; object-fit: contain; }
+    .file-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Color Swatches */
+    .swatch-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    .swatch-hero {
+      height: 108px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: #fff;
+      cursor: pointer;
+    }
+    .swatch-hero strong { font-family: var(--font-display); font-size: 1rem; }
+    .swatch-hero span { font-size: 0.78rem; opacity: 0.92; font-family: monospace; }
+    .swatch-body { padding: 16px; }
+    .swatch-body p { margin: 0 0 12px; font-size: 0.82rem; color: var(--text-muted); }
+    .scale-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
+      gap: 6px;
+    }
+    .scale-chip {
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 4px;
+      font-size: 0.6rem;
+      font-family: monospace;
+      font-weight: 700;
+      transition: transform 0.12s ease;
+    }
+    .scale-chip:hover { transform: translateY(-2px); }
+
+    /* Gradients */
+    .gradient-card {
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    .gradient-card:hover { transform: translateY(-2px); }
+    .gradient-preview {
+      height: 92px;
+      display: flex;
+      align-items: flex-end;
+      padding: 14px 16px;
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .gradient-meta {
+      padding: 12px 16px;
+      font-family: monospace;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Font Pairing Cards */
+    .font-card {
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .font-card:hover { transform: translateY(-2px); border-color: var(--accent-cris); }
+    .font-card.is-active {
+      border-color: var(--accent-cris);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-cris) 25%, transparent);
+    }
+    .font-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent-cris) 14%, transparent);
+      color: var(--accent-cris);
+      margin-bottom: 10px;
+    }
+    .font-sample-title {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin: 0 0 2px;
+      line-height: 1.1;
+    }
+    .font-sample-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0b1e3d;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__brand">
+        <img src="./assets/isotipo/sgi-cris-isotipo.webp" alt="SGI-CRIS" class="logo-adaptive" />
+        <div>
+          <strong>SGI-<span style="color: var(--accent-cris)">CRIS</span> · Brand Kit</strong>
+          <small>Maqueta de Identidad Visual · 10 Tipografías y 6 Familias Cromáticas</small>
+        </div>
+      </div>
+      <div class="controls">
+        <select id="colorPresetSelector" class="ctrl-select" aria-label="Variante de color del título">
+          <option value="oficial">Color Título: Oficial (Navy + Teal)</option>
+          <option value="esmeralda">Color Título: Esmeralda (#00A896)</option>
+          <option value="cobalto">Color Título: Cobalto Ciencia (#1D4ED8 + Teal)</option>
+          <option value="monocromo">Color Título: Monocromo Sobrio</option>
+        </select>
+        <select id="fontSelector" class="ctrl-select" aria-label="Seleccionar tipografía"></select>
+        <button id="themeToggle" type="button" class="ctrl-btn">Cambiar a Modo Oscuro</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. Maqueta de Formatos y Lockups -->
+    <section>
+      <div class="section-head">
+        <p class="eyebrow">01 · Formatos Oficiales de Aplicación</p>
+        <h2>Maqueta del Logo y Título SGI-CRIS</h2>
+        <p>Vista previa en vivo de los formatos horizontal y vertical sobre fondo claro y oscuro. Combina cualquier fuente y variante de color desde la barra superior.</p>
+      </div>
+
+      <div class="grid-2">
+        <article class="card">
+          <p class="card__label">Formato Horizontal / Compacto (Claro)</p>
+          <div class="stage stage--light">
+            <div class="lockup-horizontal">
+              <img src="./assets/isotipo/sgi-cris-isotipo.webp" alt="SGI-CRIS" />
+              <div>
+                <h3 class="wordmark wordmark--md">SGI-<span class="cris-accent">CRIS</span></h3>
+                <p class="sub-text">Sistema de Gestión de la Investigación</p>
+                <p class="sub-en">Current Research Information System</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="card__label">Formato Horizontal / Compacto (Oscuro)</p>
+          <div class="stage stage--dark">
+            <div class="lockup-horizontal">
+              <img src="./assets/isotipo/sgi-cris-isotipo.webp" alt="SGI-CRIS" class="logo-glow" />
+              <div>
+                <h3 class="wordmark wordmark--md">SGI-<span class="cris-accent">CRIS</span></h3>
+                <p class="sub-text">Sistema de Gestión de la Investigación</p>
+                <p class="sub-en">Current Research Information System</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="card__label">Formato Principal Vertical / Completo (Claro)</p>
+          <div class="stage stage--light">
+            <div class="lockup-vertical">
+              <img src="./assets/isotipo/sgi-cris-isotipo.webp" alt="SGI-CRIS" />
+              <div>
+                <h3 class="wordmark wordmark--lg">SGI-<span class="cris-accent">CRIS</span></h3>
+                <p class="sub-text">Sistema de Gestión de la Investigación</p>
+                <p class="sub-en">Innovación, conocimiento y conectividad global</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="card__label">Formato Principal Vertical / Completo (Oscuro)</p>
+          <div class="stage stage--dark">
+            <div class="lockup-vertical">
+              <img src="./assets/isotipo/sgi-cris-isotipo.webp" alt="SGI-CRIS" class="logo-glow" />
+              <div>
+                <h3 class="wordmark wordmark--lg">SGI-<span class="cris-accent">CRIS</span></h3>
+                <p class="sub-text">Sistema de Gestión de la Investigación</p>
+                <p class="sub-en">Innovación, conocimiento y conectividad global</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Variantes del Isotipo -->
+    <section>
+      <div class="section-head">
+        <p class="eyebrow">02 · Variantes Cromáticas y Archivos</p>
+        <h2>Isotipo, Monocromos y Favicons</h2>
+        <p>Archivos listos en PNG (transparencia alta resolución) y WebP (optimizado para web) dentro de la carpeta <code>assets/</code>.</p>
+      </div>
+
+      <div class="grid-4">
+        <article class="card">
+          <div class="variant-box variant-box--light">
+            <img src="./assets/isotipo/sgi-cris-isotipo.webp" alt="Isotipo oficial" />
+          </div>
+          <strong>Color Oficial (Fondo Claro)</strong>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Uso estándar en portales, PDF y tarjetas blancas.</p>
+          <span class="file-pill">assets/isotipo/sgi-cris-isotipo.webp</span>
+        </article>
+
+        <article class="card">
+          <div class="variant-box variant-box--dark">
+            <img src="./assets/isotipo/sgi-cris-isotipo.webp" alt="Isotipo modo oscuro" class="logo-glow" style="filter: var(--sgi-logo-dark-filter);" />
+          </div>
+          <strong>Color Oficial (Fondo Oscuro)</strong>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Mismo WebP con realce sutil CSS (borde 1px + halo teal).</p>
+          <span class="file-pill">var(--sgi-logo-dark-filter)</span>
+        </article>
+
+        <article class="card">
+          <div class="variant-box variant-box--light">
+            <img src="./assets/monocromo/sgi-cris-monocromo-navy.webp" alt="Monocromo Navy" />
+          </div>
+          <strong>Monocromo Azul Navy</strong>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Impresión a 1 tinta, sellos y documentos oficiales.</p>
+          <span class="file-pill">assets/monocromo/sgi-cris-monocromo-navy.webp</span>
+        </article>
+
+        <article class="card">
+          <div class="variant-box variant-box--navy">
+            <img src="./assets/monocromo/sgi-cris-monocromo-blanco.webp" alt="Monocromo Blanco" />
+          </div>
+          <strong>Monocromo Blanco</strong>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Marcas de agua, fondos de color sólido y grabados.</p>
+          <span class="file-pill">assets/monocromo/sgi-cris-monocromo-blanco.webp</span>
+        </article>
+
+        <article class="card">
+          <div class="variant-box variant-box--light">
+            <img src="./assets/monocromo/sgi-cris-monocromo-teal.webp" alt="Monocromo Teal" />
+          </div>
+          <strong>Monocromo Teal (#008B8B)</strong>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Identidad a 1 tinta en tono institucional Teal.</p>
+          <span class="file-pill">assets/monocromo/sgi-cris-monocromo-teal.webp</span>
+        </article>
+
+        <article class="card">
+          <div class="variant-box variant-box--dark">
+            <img src="./assets/monocromo/sgi-cris-monocromo-esmeralda.webp" alt="Monocromo Esmeralda" />
+          </div>
+          <strong>Monocromo Esmeralda (#00A896)</strong>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Acento vibrante para fondos oscuros o tecnología.</p>
+          <span class="file-pill">assets/monocromo/sgi-cris-monocromo-esmeralda.webp</span>
+        </article>
+
+        <article class="card">
+          <div class="variant-box variant-box--light">
+            <img src="./assets/variantes/sgi-cris-cobalto.webp" alt="Variante Cobalto Ciencia" />
+          </div>
+          <strong>Variante Cobalto Ciencia</strong>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Adaptación en gama azul cobalto para módulos analíticos.</p>
+          <span class="file-pill">assets/variantes/sgi-cris-cobalto.webp</span>
+        </article>
+
+        <article class="card">
+          <div class="variant-box variant-box--light">
+            <img src="./assets/monocromo/sgi-cris-monocromo-grafito.webp" alt="Monocromo Grafito" />
+          </div>
+          <strong>Monocromo Grafito (#475569)</strong>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin:4px 0 0;">Versión neutra discreta para pies de página y constancias.</p>
+          <span class="file-pill">assets/monocromo/sgi-cris-monocromo-grafito.webp</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Paleta de Colores y Degradados -->
+    <section>
+      <div class="section-head">
+        <p class="eyebrow">03 · Paleta de Colores, Variantes y Degradados</p>
+        <h2>Sistema Cromático SGI-CRIS</h2>
+        <p>6 familias cromáticas con sus escalas tonales y degradados institucionales. Haz clic en cualquier muestra para copiar su código.</p>
+      </div>
+
+      <div class="grid-3" id="paletteGrid"></div>
+
+      <div class="grid-4" id="gradientsGrid" style="margin-top:20px;"></div>
+    </section>
+
+    <!-- 4. Tipografías -->
+    <section>
+      <div class="section-head">
+        <p class="eyebrow">04 · Variantes Tipográficas (10 Combinaciones)</p>
+        <h2>Fuentes Recomendadas para SGI-CRIS</h2>
+        <p>Haz clic en cualquier tarjeta para aplicar esa combinación tipográfica en toda la maqueta superior.</p>
+      </div>
+
+      <div class="grid-2" id="fontsGrid"></div>
+    </section>
+
+    <!-- 5. Reglas de Uso -->
+    <section>
+      <div class="section-head">
+        <p class="eyebrow">05 · Reglas de Uso y Proporciones</p>
+        <h2>Guía Rápida de Aplicación</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <p class="card__label">Proporción y Tamaños Mínimos</p>
+          <ul style="margin:0;padding-left:18px;color:var(--text-muted);font-size:0.9rem;display:grid;gap:8px;">
+            <li><strong>Relación de aspecto del isotipo:</strong> <code>1.162 : 1</code> (968 × 833 px). Usar siempre <code>object-fit: contain</code>.</li>
+            <li><strong>Tamaño mínimo digital:</strong> <code>28 × 24 px</code> en headers o footers compactos; <code>16 × 16 px</code> únicamente en favicon cuadrado.</li>
+            <li><strong>Área de respeto:</strong> mantener al menos un margen libre equivalente al 20% del ancho del isotipo alrededor del símbolo.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="card__label">Convención del Wordmark</p>
+          <ul style="margin:0;padding-left:18px;color:var(--text-muted);font-size:0.9rem;display:grid;gap:8px;">
+            <li><strong>Modo claro:</strong> <code>SGI-</code> en Azul Navy (<code>#0B1E3D</code>) y <code>CRIS</code> en Teal (<code>#008B8B</code> / <code>#0F766E</code>).</li>
+            <li><strong>Modo oscuro:</strong> <code>SGI-</code> en Blanco Nieve (<code>#F1F5F9</code>) y <code>CRIS</code> en Cyan Menta (<code>#5EEAD4</code>).</li>
+            <li><strong>Subtítulo institucional:</strong> <em>Sistema de Gestión de la Investigación</em> en peso Regular/Medium (500).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Copiado al portapapeles</div>
+
+  <script>
+    const PALETTE = [
+      {
+        name: 'Azul Navy Institucional',
+        hex: '#0B1E3D',
+        rgb: '11, 30, 61',
+        use: 'Wordmark (SGI-), encabezados, botones primarios y portadas.',
+        scale: [
+          { hex: '#050E1E', dark: true },
+          { hex: '#071429', dark: true },
+          { hex: '#0B1E3D', dark: true },
+          { hex: '#162D54', dark: true },
+          { hex: '#254375', dark: true },
+          { hex: '#E6ECF5', dark: false }
+        ]
+      },
+      {
+        name: 'Teal Principal',
+        hex: '#008B8B',
+        rgb: '0, 139, 139',
+        use: 'Sufijo -CRIS en modo claro, links activos y foco institucional.',
+        scale: [
+          { hex: '#004D4D', dark: true },
+          { hex: '#006B6B', dark: true },
+          { hex: '#008B8B', dark: true },
+          { hex: '#0F766E', dark: true },
+          { hex: '#14B8A6', dark: false },
+          { hex: '#CCFBF1', dark: false }
+        ]
+      },
+      {
+        name: 'Cyan Esmeralda',
+        hex: '#00A896',
+        rgb: '0, 168, 150',
+        use: 'Nodos de red, acentos interactivos y -CRIS en modo oscuro (#5EEAD4).',
+        scale: [
+          { hex: '#00796B', dark: true },
+          { hex: '#00A896', dark: true },
+          { hex: '#2DD4BF', dark: false },
+          { hex: '#5EEAD4', dark: false },
+          { hex: '#99F6E4', dark: false },
+          { hex: '#F0FDFA', dark: false }
+        ]
+      },
+      {
+        name: 'Plata Metálico y Neutros',
+        hex: '#8E9AA6',
+        rgb: '142, 154, 166',
+        use: 'Líneas del globo, subtítulos, bordes y superficies claro/oscuro.',
+        scale: [
+          { hex: '#141920', dark: true },
+          { hex: '#1C232D', dark: true },
+          { hex: '#475569', dark: true },
+          { hex: '#8E9AA6', dark: false },
+          { hex: '#CBD5E1', dark: false },
+          { hex: '#F5F7FB', dark: false }
+        ]
+      },
+      {
+        name: 'Azul Cobalto (Ciencia)',
+        hex: '#1D4ED8',
+        rgb: '29, 78, 216',
+        use: 'Enlaces secundarios, gráficas analíticas y estándares CERIF/ORCID.',
+        scale: [
+          { hex: '#1E3A8A', dark: true },
+          { hex: '#1D4ED8', dark: true },
+          { hex: '#2563EB', dark: true },
+          { hex: '#3B82F6', dark: true },
+          { hex: '#60A5FA', dark: false },
+          { hex: '#EFF6FF', dark: false }
+        ]
+      },
+      {
+        name: 'Semánticos Institucionales',
+        hex: '#10B981',
+        rgb: '16, 185, 129',
+        use: 'Estados de proyectos, alertas, validaciones y distinciones académicas.',
+        scale: [
+          { hex: '#10B981', dark: true },
+          { hex: '#0EA5E9', dark: true },
+          { hex: '#6366F1', dark: true },
+          { hex: '#F59E0B', dark: false },
+          { hex: '#D97706', dark: true },
+          { hex: '#EF4444', dark: true }
+        ]
+      }
+    ];
+
+    const GRADIENTS = [
+      { name: 'Institucional SGI-CRIS', css: 'linear-gradient(135deg, #0B1E3D 0%, #008B8B 58%, #00A896 100%)' },
+      { name: 'Grafito y Turquesa Dark', css: 'linear-gradient(135deg, #0F172A 0%, #141920 50%, #132C35 100%)' },
+      { name: 'Esmeralda Conectividad', css: 'linear-gradient(135deg, #008B8B 0%, #00A896 55%, #5EEAD4 100%)' },
+      { name: 'Cobalto Científico', css: 'linear-gradient(135deg, #2563EB 0%, #0B1E3D 100%)' }
+    ];
+
+    const FONTS = [
+      { id: 'jakarta-inter', badge: 'Recomendada · Oficial', name: 'Plus Jakarta Sans + Inter', display: "'Plus Jakarta Sans', sans-serif", body: "'Inter', sans-serif", desc: 'Equilibrio moderno entre autoridad académica y claridad en interfaces de datos.' },
+      { id: 'outfit-inter', badge: 'Geométrica Vanguardista', name: 'Outfit + Inter', display: "'Outfit', sans-serif", body: "'Inter', sans-serif", desc: 'Curvas geométricas que dialogan con la esfera y la órbita del isotipo.' },
+      { id: 'montserrat-source', badge: 'Institucional / Editorial', name: 'Montserrat + Source Sans 3', display: "'Montserrat', sans-serif", body: "'Source Sans 3', sans-serif", desc: 'Presencia universitaria clásica para memorias científicas, reportes PDF y portales.' },
+      { id: 'space-ibm', badge: 'Científica / Tecnológica', name: 'Space Grotesk + IBM Plex Sans', display: "'Space Grotesk', sans-serif", body: "'IBM Plex Sans', sans-serif", desc: 'Carácter técnico y de ingeniería para analítica CRIS e interoperabilidad.' },
+      { id: 'poppins-inter', badge: 'Corporativa Moderna', name: 'Poppins + Inter', display: "'Poppins', sans-serif", body: "'Inter', sans-serif", desc: 'Títulos con presencia amable y geométrica muy legible en pantallas grandes.' },
+      { id: 'manrope-dm', badge: 'Minimalista / Dashboard', name: 'Manrope + DM Sans', display: "'Manrope', sans-serif", body: "'DM Sans', sans-serif", desc: 'Semi-geométrica compacta ideal para tablas, KPIs y menús laterales.' },
+      { id: 'sora-inter', badge: 'Innovación / Investigación', name: 'Sora + Inter', display: "'Sora', sans-serif", body: "'Inter', sans-serif", desc: 'Estética tecnológica contemporánea con excelente contraste en modo oscuro.' },
+      { id: 'raleway-lato', badge: 'Académica Elegante', name: 'Raleway + Lato', display: "'Raleway', sans-serif", body: "'Lato', sans-serif", desc: 'Sofisticación editorial para portales institucionales y presentaciones.' },
+      { id: 'urbanist-work', badge: 'Digital / Limpia', name: 'Urbanist + Work Sans', display: "'Urbanist', sans-serif", body: "'Work Sans', sans-serif", desc: 'Proporciones estilizadas y minimalistas pensadas para aplicaciones web.' },
+      { id: 'merriweather-source', badge: 'Clásica / Publicaciones', name: 'Merriweather + Source Sans 3', display: "'Merriweather', serif", body: "'Source Sans 3', sans-serif", desc: 'Tono editorial universitario con serif institucional para constancias y revistas.' }
+    ];
+
+    const COLOR_PRESETS = {
+      oficial:   { pl: '#0B1E3D', al: '#008B8B', pd: '#F1F5F9', ad: '#5EEAD4' },
+      esmeralda: { pl: '#006B6B', al: '#00A896', pd: '#E2E8F0', ad: '#2DD4BF' },
+      cobalto:   { pl: '#1E3A8A', al: '#008B8B', pd: '#93C5FD', ad: '#5EEAD4' },
+      monocromo: { pl: '#0B1E3D', al: '#0B1E3D', pd: '#F8FAFC', ad: '#CBD5E1' }
+    };
+
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function copyText(text) {
+      navigator.clipboard?.writeText(text);
+      toast.textContent = `Copiado: ${text}`;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+    }
+
+    // Render palette
+    const paletteGrid = document.getElementById('paletteGrid');
+    PALETTE.forEach((p) => {
+      const el = document.createElement('article');
+      el.className = 'card swatch-card';
+      el.innerHTML = `
+        <div class="swatch-hero" style="background:${p.hex}" onclick="copyText('${p.hex}')">
+          <strong>${p.name}</strong>
+          <span>${p.hex} · RGB(${p.rgb})</span>
+        </div>
+        <div class="swatch-body">
+          <p>${p.use}</p>
+          <div class="scale-row">
+            ${p.scale.map(s => `
+              <div class="scale-chip" style="background:${s.hex};color:${s.dark ? '#f8fafc' : '#0f172a'}" onclick="copyText('${s.hex}')" title="Copiar ${s.hex}">
+                ${s.hex}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      paletteGrid.appendChild(el);
+    });
+
+    // Render gradients
+    const gradientsGrid = document.getElementById('gradientsGrid');
+    GRADIENTS.forEach((g) => {
+      const el = document.createElement('article');
+      el.className = 'card gradient-card';
+      el.onclick = () => copyText(g.css);
+      el.innerHTML = `
+        <div class="gradient-preview" style="background:${g.css}">${g.name}</div>
+        <div class="gradient-meta">${g.css}</div>
+      `;
+      gradientsGrid.appendChild(el);
+    });
+
+    // Render fonts + populate select
+    const fontsGrid = document.getElementById('fontsGrid');
+    const fontSelector = document.getElementById('fontSelector');
+
+    function applyFont(id) {
+      const f = FONTS.find(x => x.id === id) || FONTS[0];
+      document.documentElement.style.setProperty('--font-display', f.display);
+      document.documentElement.style.setProperty('--font-body', f.body);
+      fontSelector.value = f.id;
+      document.querySelectorAll('.font-card').forEach(c => {
+        c.classList.toggle('is-active', c.dataset.fontId === f.id);
+      });
+    }
+
+    FONTS.forEach((f) => {
+      const opt = document.createElement('option');
+      opt.value = f.id;
+      opt.textContent = `Fuente: ${f.name} (${f.badge})`;
+      fontSelector.appendChild(opt);
+
+      const el = document.createElement('article');
+      el.className = 'card font-card';
+      el.dataset.fontId = f.id;
+      el.innerHTML = `
+        <span class="font-badge">${f.badge}</span>
+        <div class="font-sample-title" style="font-family:${f.display}">
+          SGI-<span style="color:var(--accent-cris)">CRIS</span>
+        </div>
+        <div class="font-sample-sub" style="font-family:${f.body}">
+          Sistema de Gestión de la Investigación · <strong>${f.name}</strong>
+        </div>
+        <p style="margin:0;font-size:0.84rem;color:var(--text-muted);font-family:${f.body}">${f.desc}</p>
+      `;
+      el.addEventListener('click', () => applyFont(f.id));
+      fontsGrid.appendChild(el);
+    });
+
+    fontSelector.addEventListener('change', (e) => applyFont(e.target.value));
+    applyFont('jakarta-inter');
+
+    // Color preset switcher
+    document.getElementById('colorPresetSelector').addEventListener('change', (e) => {
+      const p = COLOR_PRESETS[e.target.value] || COLOR_PRESETS.oficial;
+      const root = document.documentElement.style;
+      root.setProperty('--lockup-primary-light', p.pl);
+      root.setProperty('--lockup-accent-light', p.al);
+      root.setProperty('--lockup-primary-dark', p.pd);
+      root.setProperty('--lockup-accent-dark', p.ad);
+    });
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      themeToggle.textContent = next === 'dark' ? 'Cambiar a Modo Claro' : 'Cambiar a Modo Oscuro';
+    });
+  </script>
+</body>
+</html>

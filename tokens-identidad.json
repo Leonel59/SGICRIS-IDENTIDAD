@@ -1,0 +1,61 @@
+{
+  "sistema": "SGI-CRIS",
+  "nombreCompleto": "Sistema de Gestión de la Investigación",
+  "version": "1.1.0",
+  "paletaPrincipal": [
+    {
+      "nombre": "Azul Navy Institucional",
+      "hex": "#0B1E3D",
+      "rgb": "11, 30, 61",
+      "uso": "Wordmark principal (SGI-), títulos en modo claro, botones primarios",
+      "variantes": ["#050E1E", "#071429", "#0B1E3D", "#162D54", "#254375", "#E6ECF5"]
+    },
+    {
+      "nombre": "Teal Principal",
+      "hex": "#008B8B",
+      "rgb": "0, 139, 139",
+      "uso": "Acento institucional, sufijo -CRIS en modo claro, estados activos",
+      "variantes": ["#004D4D", "#006B6B", "#008B8B", "#0F766E", "#14B8A6", "#CCFBF1"]
+    },
+    {
+      "nombre": "Cyan Esmeralda",
+      "hex": "#00A896",
+      "rgb": "0, 168, 150",
+      "uso": "Conectividad, nodos de red, acentos interactivos y modo oscuro (#5EEAD4)",
+      "variantes": ["#00796B", "#00A896", "#2DD4BF", "#5EEAD4", "#99F6E4", "#F0FDFA"]
+    },
+    {
+      "nombre": "Plata Metálico y Neutros",
+      "hex": "#8E9AA6",
+      "rgb": "142, 154, 166",
+      "uso": "Líneas del globo, subtítulos, divisores y superficies claro/oscuro",
+      "variantes": ["#141920", "#1C232D", "#475569", "#8E9AA6", "#CBD5E1", "#F5F7FB"]
+    },
+    {
+      "nombre": "Azul Cobalto (Ciencia)",
+      "hex": "#1D4ED8",
+      "rgb": "29, 78, 216",
+      "uso": "Enlaces secundarios, gráficas comparativas, badges de interoperabilidad",
+      "variantes": ["#1E3A8A", "#1D4ED8", "#2563EB", "#3B82F6", "#60A5FA", "#EFF6FF"]
+    },
+    {
+      "nombre": "Semánticos Institucionales",
+      "hex": "#10B981",
+      "rgb": "16, 185, 129",
+      "uso": "Estados de proyectos, aprobaciones, alertas y distinciones académicas",
+      "variantes": ["#10B981", "#F59E0B", "#EF4444", "#0EA5E9", "#D97706", "#6366F1"]
+    }
+  ],
+  "tipografias": [
+    { "id": "jakarta-inter", "nombre": "Plus Jakarta Sans + Inter", "etiqueta": "Recomendada · Oficial", "display": "Plus Jakarta Sans", "cuerpo": "Inter" },
+    { "id": "outfit-inter", "nombre": "Outfit + Inter", "etiqueta": "Geométrica Vanguardista", "display": "Outfit", "cuerpo": "Inter" },
+    { "id": "montserrat-source", "nombre": "Montserrat + Source Sans 3", "etiqueta": "Institucional / Editorial", "display": "Montserrat", "cuerpo": "Source Sans 3" },
+    { "id": "space-ibm", "nombre": "Space Grotesk + IBM Plex Sans", "etiqueta": "Científica / Tecnológica", "display": "Space Grotesk", "cuerpo": "IBM Plex Sans" },
+    { "id": "poppins-inter", "nombre": "Poppins + Inter", "etiqueta": "Corporativa Moderna", "display": "Poppins", "cuerpo": "Inter" },
+    { "id": "manrope-dm", "nombre": "Manrope + DM Sans", "etiqueta": "Minimalista / Dashboard", "display": "Manrope", "cuerpo": "DM Sans" },
+    { "id": "sora-inter", "nombre": "Sora + Inter", "etiqueta": "Innovación / Investigación", "display": "Sora", "cuerpo": "Inter" },
+    { "id": "raleway-lato", "nombre": "Raleway + Lato", "etiqueta": "Académica Elegante", "display": "Raleway", "cuerpo": "Lato" },
+    { "id": "urbanist-work", "nombre": "Urbanist + Work Sans", "etiqueta": "Digital / Limpia", "display": "Urbanist", "cuerpo": "Work Sans" },
+    { "id": "merriweather-source", "nombre": "Merriweather + Source Sans 3", "etiqueta": "Clásica / Publicaciones", "display": "Merriweather", "cuerpo": "Source Sans 3" }
+  ]
+}

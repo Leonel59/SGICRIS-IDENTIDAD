@@ -1,0 +1,83 @@
+/* ==========================================================================
+   SGI-CRIS · Tokens de Identidad Visual Oficial
+   Paleta institucional, variantes cromáticas, degradados y tipografías
+   ========================================================================== */
+
+:root {
+  /* 1. Colores Institucionales Principales */
+  --sgi-navy: #0B1E3D;         /* Azul Navy — Autoridad, rigor científico */
+  --sgi-teal: #008B8B;         /* Teal Principal — Innovación, gestión */
+  --sgi-emerald: #00A896;      /* Cyan Esmeralda — Conectividad, datos */
+  --sgi-silver: #8E9AA6;       /* Plata Metálico — Red global, estructura */
+
+  /* 2. Variantes de Azul Navy */
+  --sgi-navy-950: #050E1E;
+  --sgi-navy-900: #071429;
+  --sgi-navy-800: #0B1E3D;
+  --sgi-navy-700: #162D54;
+  --sgi-navy-600: #254375;
+  --sgi-navy-100: #E6ECF5;
+
+  /* 3. Variantes de Teal y Cyan Esmeralda */
+  --sgi-teal-950: #004D4D;
+  --sgi-teal-900: #005C5C;
+  --sgi-teal-800: #006B6B;
+  --sgi-teal-700: #008B8B;
+  --sgi-teal-600: #0F766E;
+  --sgi-teal-500: #00A896;
+  --sgi-teal-400: #2DD4BF;
+  --sgi-teal-300: #5EEAD4;     /* Acento recomendado en modo oscuro */
+  --sgi-teal-200: #99F6E4;
+  --sgi-teal-50:  #F0FDFA;
+
+  /* 4. Variantes Complementarias (Cobalto Ciencia) */
+  --sgi-cobalt-900: #1E3A8A;
+  --sgi-cobalt-700: #1D4ED8;
+  --sgi-cobalt-600: #2563EB;
+  --sgi-cobalt-500: #3B82F6;
+  --sgi-cobalt-400: #60A5FA;
+  --sgi-cobalt-50:  #EFF6FF;
+
+  /* 5. Semánticos Institucionales */
+  --sgi-success: #10B981;
+  --sgi-warning: #F59E0B;
+  --sgi-danger:  #EF4444;
+  --sgi-info:    #0EA5E9;
+  --sgi-gold:    #D97706;
+
+  /* 6. Neutros, Superficies y Modo Claro / Oscuro */
+  --sgi-slate-950: #0F172A;
+  --sgi-dark-bg:   #141920;    /* Fondo principal modo oscuro */
+  --sgi-dark-card: #1C232D;    /* Tarjetas modo oscuro */
+  --sgi-slate-600: #475569;
+  --sgi-slate-400: #8E9AA6;
+  --sgi-slate-300: #CBD5E1;
+  --sgi-slate-200: #E2E8F0;
+  --sgi-light-bg:  #F5F7FB;    /* Fondo principal modo claro */
+  --sgi-white:     #FFFFFF;
+
+  /* 7. Degradados Institucionales */
+  --sgi-gradient-brand:   linear-gradient(135deg, #0B1E3D 0%, #008B8B 58%, #00A896 100%);
+  --sgi-gradient-dark:    linear-gradient(135deg, #0F172A 0%, #141920 50%, #132C35 100%);
+  --sgi-gradient-emerald: linear-gradient(135deg, #008B8B 0%, #00A896 55%, #5EEAD4 100%);
+  --sgi-gradient-cobalt:  linear-gradient(135deg, #2563EB 0%, #0B1E3D 100%);
+
+  /* 8. Tipografías Recomendadas */
+  --sgi-font-primary: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --sgi-font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --sgi-font-alt-1:   'Outfit', 'Inter', sans-serif;
+  --sgi-font-alt-2:   'Montserrat', 'Source Sans 3', sans-serif;
+  --sgi-font-alt-3:   'Space Grotesk', 'IBM Plex Sans', sans-serif;
+  --sgi-font-alt-4:   'Poppins', 'Inter', sans-serif;
+  --sgi-font-alt-5:   'Manrope', 'DM Sans', sans-serif;
+  --sgi-font-alt-6:   'Sora', 'Inter', sans-serif;
+  --sgi-font-alt-7:   'Raleway', 'Lato', sans-serif;
+  --sgi-font-alt-8:   'Urbanist', 'Work Sans', sans-serif;
+  --sgi-font-alt-9:   'Merriweather', 'Source Sans 3', serif;
+
+  /* 9. Realce sutil del isotipo sobre fondos oscuros */
+  --sgi-logo-dark-filter: drop-shadow(0 0 1px rgba(226, 232, 240, 0.35))
+                          drop-shadow(0 0 8px rgba(94, 234, 212, 0.16))
+                          brightness(1.08)
+                          contrast(1.04);
+}
